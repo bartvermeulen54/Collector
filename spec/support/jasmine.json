@@ -1,0 +1,16 @@
+{
+  "spec_dir": "spec",
+  "spec_files": ["**/__tests__/**/?(*.)+(spec|test).[jt]s?(x)"],
+  "helpers": ["./global.setup.js"],
+  "env": {
+    "alwaysListPendingSpecs": true,
+    "stopSpecOnExpectationFailure": false,
+    "random": false
+  },
+  "collectCoverageFrom": [
+    "../../src/repository/**/*.js",
+    "../../src/service/**/*.js",
+    "../../src/rest/**/*.js"
+  ],
+  "coverageDirectory": "../__tests__"
+}
