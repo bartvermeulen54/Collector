@@ -3,6 +3,7 @@ const userService = require('../service/user');
 // 👇 1
 const requireAuthentication = async (ctx, next) => {
   const { authorization } = ctx.headers; // 👈 3
+  console.log('Received Authorization Header:', authorization);
 
   // 👇 4
   const { authToken, ...session } = await userService.checkAndParseSession(

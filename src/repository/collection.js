@@ -1,7 +1,8 @@
 const {getKnex,tables}=require('../data');
 
-const findAll=async()=>{
+const findAll=async(userId)=>{
     return await getKnex()(tables.collection)
+    .where(`${tables.collection}.userId`, userId)
     .select()
     .orderBy('collectionId')
 }
@@ -22,7 +23,7 @@ const findAll=async()=>{
  * 
  * @returns {Promise<number>} Created collection's id
  */
-const create=async({name,collectionType,id})=>{
+const create=async({collectionName,collectionType,userId})=>{
     try {
         const [collectionId] = await getKnex()(tables.collection)
           .insert({

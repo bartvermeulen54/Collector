@@ -45,7 +45,7 @@ passwordHash,
 roles, }) => {
   try {
     const [id] = await getKnex()(tables.user).insert({
-      id,name,email,password_hash: passwordHash,roles: JSON.stringify(roles), 
+      name,email,password_hash: passwordHash,roles: JSON.stringify(roles), 
     });
     return id;
   } catch (error) {

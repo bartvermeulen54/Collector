@@ -130,8 +130,8 @@ const register = async ({
   
       const userId = await userRepository.create({
         name,
-        email, // 👈 2
-        passwordHash, // 👈 2
+        email,
+        passwordHash,
         roles: [Role.USER],
     });
     const user = await userRepository.findById(userId); // 👈 4

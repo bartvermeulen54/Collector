@@ -6,9 +6,11 @@ const Joi = require('joi'); // 👈 1
 const {requireAuthentication}=require('../core/auth')
 
 const getAllBooks = async (ctx) => {
-  ctx.body =await bookService.getAll();
+  console.log(ctx.params.collectionId)
+  // const { collectionId } = ctx.state.session;
+  ctx.body = await bookService.getAll();
 };
-getAllBooks.validationScheme = null;
+  getAllBooks.validationScheme = null;
 
 
 const createBook = async (ctx) => {

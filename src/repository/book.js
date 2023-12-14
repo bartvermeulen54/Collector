@@ -5,6 +5,7 @@ const { getLogger } = require('../core/logging'); // 👈 8
 
 const findAll=async()=>{
     return await getKnex()(tables.book)
+    // .where(`${tables.book}.collectionId`, collectionId)
     .select()
     .orderBy('title','ASC')
 }

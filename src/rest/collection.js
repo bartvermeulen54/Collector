@@ -5,8 +5,8 @@ const Joi = require('joi');
 const {requireAuthentication}=require('../core/auth')
 
 const getAllCollections = async (ctx) => {
-  ctx.body =await collectionService.getAll();
-};
+  const { userId } = ctx.state.session;
+  ctx.body = await collectionService.getAll(userId);}
 getAllCollections.validationScheme = null;
 
 
@@ -19,9 +19,9 @@ const createCollection = async (ctx) => {
 };
 createCollection.validationScheme = {
   body: { 
-    collectionName: Joi.string(),
-    collectionType: Joi.string(),
-    userId: Joi.number().integer().positive(),
+    collectionName: Joi.string().required(),
+    collectionType: Joi.string().valid('book', 'movie').required(),
+    userId: Joi.string(),
   },
 };
 
@@ -72,7 +72,7 @@ module.exports = (app) => {
   const router = new Router({
     prefix: '/collections',
   });
-// router.use(requireAuthentication);
+router.use(requireAuthentication);
   router.get('/', validate(getAllCollections.validationScheme),getAllCollections);
   router.get('/:id', validate(getCollectionById.validationScheme), 
   getCollectionById);
