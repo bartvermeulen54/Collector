@@ -10,15 +10,20 @@ const findAll=async()=>{
     .orderBy('title','ASC')
 }
 
- const findById=async(id)=>{
+ const findByCollectionId=async(id)=>{
+  console.log('test2',id);
     return await getKnex()(tables.book)
     .select()
-    .where(`${tables.book}.bookId`, id)
+    .where(`${tables.book}.collectionId`, id)
 }
 const findByGenre=async(genre)=>{
     return await getKnex()(tables.book)
     .select()
     .where(`${tables.book}.genre`, genre)
+}
+const getById=async(id)=>{
+  return await getKnex()(tables.book)
+  .select().where(`${tables.book}.bookId`, id)
 }
 /**
  * Create a new transaction.
@@ -32,14 +37,15 @@ const findByGenre=async(genre)=>{
  * 
  * @returns {Promise<number>} Created book's id
  */
-const create=async({author,title,genre,collectionBookId})=>{
+const create=async({author,title,genre,collectionId})=>{
+  console.log(collectionId)
     try {
         const [id] = await getKnex()(tables.book)
           .insert({
             author,
             title,
             genre,
-            collectionBookId
+            collectionId
             
            
           });
@@ -62,18 +68,18 @@ const create=async({author,title,genre,collectionBookId})=>{
  * @param {string} book.title - Amount deposited/withdrawn.
  * @param {string} book.genre - Date of the transaction.
  * @param {string} book.author - Id of the place the transaction happened.
- * * @param {number} book.collectionBookId - Id of the place the transaction happened.
+ * * @param {number} book.collectionId - Id of the place the transaction happened.
 
  * 
  * @returns {Promise<number>} Created book's id
  */
-    const updateById=async(id,{genre, title,author,collectionBookId})=>{
+    const updateById=async(id,{genre, title,author,collectionId})=>{
+      console.log('tteza')
     await getKnex()(tables.book)
         .where(`${tables.book}.bookId`,id)
         .update({
-            genre,title,author,collectionBookId
+            genre,title,author,collectionId
         })
-    return id;
     }
     const findCount = async () => {
         const [count] = await getKnex()(tables.book)
@@ -85,4 +91,4 @@ const create=async({author,title,genre,collectionBookId})=>{
     
 
 
-module.exports={findAll,findById,findByGenre,create,deleteById,updateById,findCount}
+module.exports={findAll,findByCollectionId,findByGenre,create,deleteById,updateById,findCount,getById}

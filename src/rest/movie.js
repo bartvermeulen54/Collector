@@ -1,0 +1,95 @@
+const Router = require('@koa/router');
+const movieService = require('../service/movie');
+const { create } = require('../repository/movie');
+const validate = require('../core/validation');
+const Joi = require('joi'); 
+const {requireAuthentication}=require('../core/auth')
+
+const getAllMovies = async (ctx) => {
+  console.log(ctx.collectionId)
+  ctx.body = await movieService.getAll();
+};
+  getAllMovies.validationScheme = null;
+
+
+const createMovie = async (ctx) => {
+  const newMovie = await movieService.create({
+    ...ctx.request.body,
+    // publicationDate: new Date(ctx.request.body.publicationDate),
+  });
+  ctx.status = 201;
+  ctx.body = newMovie;
+};
+createMovie.validationScheme = {
+  body: { 
+    title: Joi.string(),
+    genre: Joi.string(),
+    director: Joi.string(),
+    collectionId: Joi.number().integer().positive(),
+  },
+};
+
+const getMovieByCollectionId = async (ctx) => {
+  ctx.body = await movieService.getByCollectionId(ctx.params.id);
+  console.log(ctx.params.id);
+
+};
+getMovieByCollectionId.validationScheme = {
+  params: Joi.object({
+    id: Joi.number().integer().positive(),
+  }),
+};
+
+const updateMovie = async (ctx) => {
+  console.log('ttezarest')
+
+  ctx.body = await movieService.updateById(ctx.params.id, {
+    ...ctx.request.body,
+  });
+};
+updateMovie.validationScheme={
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+  body: { // 👈 2
+    title: Joi.string(),
+    genre: Joi.string(),
+    director: Joi.string(),
+    collectionId: Joi.number().integer().positive(),
+  },
+}
+// const getById=async(ctx)=>{
+//   ctx.body = await bookService.getById(ctx.params.id, {
+//     ...ctx.request.body,
+
+// });}
+const deleteMovie = async (ctx) => {
+  await movieService.deleteById(ctx.params.id);
+  ctx.status = 204;
+};
+deleteMovie.validationScheme={
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+}
+
+/**
+ * Install transaction routes in the given router.
+ *
+ * @param {Router} app - The parent router.
+ */
+module.exports = (app) => {
+  const router = new Router({
+    prefix: '/movies',
+  });
+router.use(requireAuthentication);
+  router.get('/', validate(getAllMovies.validationScheme),getAllMovies);
+  router.get('/:id', validate(getMovieByCollectionId.validationScheme), 
+  getMovieByCollectionId);
+  router.post('/', validate(createMovie.validationScheme),createMovie);
+  router.put('/:id', validate(updateMovie.validationScheme),updateMovie);
+  router.delete('/:id', validate(deleteMovie.validationScheme),deleteMovie);
+
+  app.use(router.routes())
+     .use(router.allowedMethods());
+};

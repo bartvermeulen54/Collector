@@ -8,30 +8,29 @@ const getAll=async()=>{
     return {books};
 }
 const getById=async(id)=>{
-    const books = await bookRepo.findById(id);
+    const books=await bookRepo.getById(id);
+    return {books};
+};
+const getByCollectionId=async(id)=>{
+    const books = await bookRepo.findByCollectionId(id);
+    console.log('test',id)
     if (!books) {
         throw ServiceError.notFound(`There is no book with id ${id}`, { id });
       }
     
-      return {items:books};
+      return {books};
 
 }
-const getByGenre=async(genre)=>{
-    const books=await bookRepo.findByGenre(genre);
-    if (!books) {
-        throw ServiceError.notFound(`There is no book with genre ${genre}`, { genre });
 
-    }
-    return {items:books};
-}
-const updateById=async(id,{title , author, genre,collectionBookId})=>{
-await bookRepo.updateById(id,{title ,genre, author, collectionBookId});
+const updateById=async(id,{title , author, genre,collectionId})=>{
+console.log('ttezarestservice')
+await bookRepo.updateById(id,{title ,genre, author, collectionId});
 return getById(id);
 }
 const deleteById=async(id)=>{
 await bookRepo.deleteById(id);
 }
-const create=async({ author,title, genre,collectionBookId})=>
+const create=async({ author,title, genre,collectionId})=>
 {
     try {
         const newBook=await bookRepo.create({
@@ -39,13 +38,13 @@ const create=async({ author,title, genre,collectionBookId})=>
             author,
             title,
             genre,
-            collectionBookId    
+            collectionId    
         }); 
-        return  getById(newBook);
+        return  getByCollectionId(newBook);
     } catch (error) {
         throw handleDBError(error); // 👈 4
       }
 };
 
 
-module.exports={getAll,create,getById,updateById,deleteById}
+module.exports={getAll,create,getByCollectionId,updateById,deleteById,getById}

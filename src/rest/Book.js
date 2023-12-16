@@ -6,7 +6,7 @@ const Joi = require('joi'); // 👈 1
 const {requireAuthentication}=require('../core/auth')
 
 const getAllBooks = async (ctx) => {
-  console.log(ctx.params.collectionId)
+  console.log(ctx.collectionId)
   // const { collectionId } = ctx.state.session;
   ctx.body = await bookService.getAll();
 };
@@ -26,21 +26,24 @@ createBook.validationScheme = {
     title: Joi.string(),
     genre: Joi.string(),
     author: Joi.string(),
-    collectionBookId: Joi.number().integer().positive(),
+    collectionId: Joi.number().integer().positive(),
   },
 };
 
-const getBookById = async (ctx) => {
-  ctx.body = await bookService.getById(ctx.params.id);
+const getBookByCollectionId = async (ctx) => {
+  ctx.body = await bookService.getByCollectionId(ctx.params.id);
+  console.log(ctx.params.id);
 
 };
-getBookById.validationScheme = {
+getBookByCollectionId.validationScheme = {
   params: Joi.object({
     id: Joi.number().integer().positive(),
   }), // 👈 3
 };
 
 const updateBook = async (ctx) => {
+  console.log('ttezarest')
+
   ctx.body = await bookService.updateById(ctx.params.id, {
     ...ctx.request.body,
   });
@@ -53,10 +56,14 @@ updateBook.validationScheme={
     title: Joi.string(),
     genre: Joi.string(),
     author: Joi.string(),
-    collectionBookId: Joi.number().integer().positive(),
+    collectionId: Joi.number().integer().positive(),
   },
 }
+// const getById=async(ctx)=>{
+//   ctx.body = await bookService.getById(ctx.params.id, {
+//     ...ctx.request.body,
 
+// });}
 const deleteBook = async (ctx) => {
   await bookService.deleteById(ctx.params.id);
   ctx.status = 204;
@@ -78,8 +85,9 @@ module.exports = (app) => {
   });
 router.use(requireAuthentication);
   router.get('/', validate(getAllBooks.validationScheme),getAllBooks);
-  router.get('/:id', validate(getBookById.validationScheme), // 👈 2
-  getBookById);
+  router.get('/:id', validate(getBookByCollectionId.validationScheme), 
+  getBookByCollectionId);
+  // router.get('/:id')
   // router.get('/:genre',getBookByGenre);
   router.post('/', validate(createBook.validationScheme),createBook);
   router.put('/:id', validate(updateBook.validationScheme),updateBook);

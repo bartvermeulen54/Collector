@@ -3,6 +3,7 @@ const installBookRouter = require('./Book');
 const installHealthRouter=require('./health');
 const installUserRouter = require('./user');
 const installCollectionRouter=require('./collection');
+const installMovieRouter=require('./movie');
 
 /**
  * Install all routes in the given Koa application.
@@ -17,7 +18,8 @@ module.exports = (app) => {
   installBookRouter(router);
   installHealthRouter(router);
   installUserRouter(router);
-  installCollectionRouter(router)
+  installCollectionRouter(router);
+  installMovieRouter(router);
 
   app.use(router.routes())
      .use(router.allowedMethods());
