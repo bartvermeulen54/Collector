@@ -1,6 +1,6 @@
 const bookRepo=require('../repository/book')
-const ServiceError = require('../core/serviceError'); // 👈 1
-const handleDBError = require('./_handleDBError'); // 👈 1
+const ServiceError = require('../core/serviceError');
+const handleDBError = require('./_handleDBError');
 
 const getAll=async()=>{
     const books=await bookRepo.findAll();
@@ -30,7 +30,7 @@ return getById(id);
 const deleteById=async(id)=>{
 await bookRepo.deleteById(id);
 }
-const create=async({ author,title, genre,collectionId})=>
+const create=async({ author,title, genre,collectionId,publicationDate})=>
 {
     try {
         const newBook=await bookRepo.create({
@@ -38,11 +38,12 @@ const create=async({ author,title, genre,collectionId})=>
             author,
             title,
             genre,
-            collectionId    
+            collectionId    ,
+            publicationDate
         }); 
         return  getByCollectionId(newBook);
     } catch (error) {
-        throw handleDBError(error); // 👈 4
+        throw handleDBError(error); 
       }
 };
 

@@ -60,7 +60,7 @@ const getUserById = async (ctx) => {
 };
 getUserById.validationScheme = {
   params: {
-    id: Joi.number().integer().positive(),
+    id: Joi.string()
   },
 };
 
@@ -68,13 +68,16 @@ const updateUserById = async (ctx) => {
   const user = await userService.updateById(ctx.params.id, ctx.request.body);
   ctx.status = 200;
   ctx.body = user;
+  
 };
 updateUserById.validationScheme = {
   params: {
-    id: Joi.number().integer().positive(),
+    id: Joi.string()
   },
   body: {
     name: Joi.string().max(255),
+    password: Joi.string().min(8).max(30),
+
   },
 };
 
@@ -88,51 +91,45 @@ deleteUserById.validationScheme = {
   },
 };
 
-/**
- * Install user routes in the given router.
- *
- * @param {Router} app - The parent router.
- */
+
 module.exports = function installUsersRoutes(app) {
     const router = new Router({
       prefix: '/users',
     });
   
-    // Public routes
     router.post('/login', validate(login.validationScheme), login); // 👈 1
     router.post('/register', validate(register.validationScheme), register); // 👈 1
   
     const requireAdmin = makeRequireRole(Role.ADMIN); // 👈 4
   
-    // Routes with authentication/authorization
     router.get(
       '/',
       requireAuthentication,
       requireAdmin,
       validate(getAllUsers.validationScheme),
       getAllUsers
-    ); // 👈 3 en 4
+    ); 
     router.get(
       '/:id',
       requireAuthentication,
       validate(getUserById.validationScheme),
       checkUserId,
       getUserById
-    ); // 👈 3
+    ); 
     router.put(
       '/:id',
       requireAuthentication,
       validate(updateUserById.validationScheme),
       checkUserId,
       updateUserById
-    ); // 👈 3
+    ); 
     router.delete(
       '/:id',
       requireAuthentication,
       validate(deleteUserById.validationScheme),
       checkUserId,
       deleteUserById
-    ); // 👈 3
+    ); 
   
     app.use(router.routes())
       .use(router.allowedMethods());

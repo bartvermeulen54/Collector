@@ -1,20 +1,17 @@
-const config = require('config'); // 👈 1
-const jwt = require('jsonwebtoken'); // 👈 2
+const config = require('config'); 
+const jwt = require('jsonwebtoken'); 
 
-const JWT_AUDIENCE = config.get('auth.jwt.audience'); // 👈 1
-const JWT_SECRET = config.get('auth.jwt.secret'); // 👈 1
-const JWT_ISSUER = config.get('auth.jwt.issuer'); // 👈 1
-const JWT_EXPIRATION_INTERVAL = config.get('auth.jwt.expirationInterval'); // 👈 1
+const JWT_AUDIENCE = config.get('auth.jwt.audience'); 
+const JWT_SECRET = config.get('auth.jwt.secret'); 
+const JWT_ISSUER = config.get('auth.jwt.issuer'); 
+const JWT_EXPIRATION_INTERVAL = config.get('auth.jwt.expirationInterval'); 
 
-// 👇 3
 const generateJWT = (user) => {
-  // 👇 4
   const tokenData = {
     userId: user.id,
     roles: user.roles,
   };
 
-  // 👇 5
   const signOptions = {
     expiresIn: Math.floor(JWT_EXPIRATION_INTERVAL / 1000),
     audience: JWT_AUDIENCE,
@@ -22,7 +19,6 @@ const generateJWT = (user) => {
     subject: 'auth',
   };
 
-  // 👇 6
   return new Promise((resolve, reject) => {
     jwt.sign(tokenData, JWT_SECRET, signOptions, (err, token) => {
       if (err) {
@@ -34,14 +30,12 @@ const generateJWT = (user) => {
   });
 };
 const verifyJWT = (authToken) => {
-    // 👇 1
     const verifyOptions = {
       audience: JWT_AUDIENCE,
       issuer: JWT_ISSUER,
       subject: 'auth',
     };
   
-    // 👇 2
     return new Promise((resolve, reject) => {
       jwt.verify(authToken, JWT_SECRET, verifyOptions, (err, decodedToken) => {
         if (err || !decodedToken) {
@@ -53,7 +47,7 @@ const verifyJWT = (authToken) => {
     });
 };
 
-module.exports = { // 👈 3
+module.exports = { 
   generateJWT,
   verifyJWT,
 };

@@ -37,15 +37,16 @@ const getById=async(id)=>{
  * 
  * @returns {Promise<number>} Created book's id
  */
-const create=async({author,title,genre,collectionId})=>{
-  console.log(collectionId)
+const create=async({author,title,genre,collectionId,publicationDate})=>{
+  console.log('repoBook',collectionId)
     try {
         const [id] = await getKnex()(tables.book)
           .insert({
             author,
             title,
             genre,
-            collectionId
+            collectionId,
+            publicationDate,
             
            
           });

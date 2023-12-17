@@ -13,7 +13,7 @@ const getById=async(id)=>{
         throw ServiceError.notFound(`There is no collection with id ${id}`, { id });
       }
     
-      return {items:collections};
+      return collections;
 
 }
 const updateById=async(collectionId,{collectionName , collectionType, userId})=>{

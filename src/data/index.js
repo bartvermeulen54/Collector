@@ -1,10 +1,7 @@
-    const knex = require('knex'); // 👈 4
-    const { getLogger } = require('../core/logging'); // 👈 8
+    const knex = require('knex'); 
+    const { getLogger } = require('../core/logging'); 
     const {join}=require('path');
-    // 👇 1 - start config
     const config = require('config');
-    // const installMiddleware = require('../core/installMiddleware');
-
     const NODE_ENV = config.get('env');
     const isProduction = NODE_ENV === 'production';
 
@@ -15,17 +12,14 @@
     const DATABASE_USERNAME = config.get('database.username');
     const DATABASE_PASSWORD = config.get('database.password');
     
-    // 👆 1 einde config
     console.log(config);
 
-    let knexInstance; // 👈 5
+    let knexInstance; 
 
-    // 👇 2
     async function initializeData() {
-    const logger = getLogger(); // 👈 9
-    logger.info('Initializing connection to the database'); // 👈 9
+    const logger = getLogger();
+    logger.info('Initializing connection to the database'); 
 
-    // 👇 6 - start knex opties
     const knexOptions = {
         client: DATABASE_CLIENT,
         connection: {
@@ -44,13 +38,11 @@
         directory:join('src','data','seeds')},
     };
     
-    // 👆 6 einde knex opties
-    knexInstance = knex(knexOptions); // 👈 7
+    knexInstance = knex(knexOptions);
 
     
     
     
-    // 👇 8
     try {
         
         await knexInstance.raw(`CREATE DATABASE IF NOT EXISTS ${DATABASE_NAME}`)
@@ -60,8 +52,8 @@
         await knexInstance.raw('SELECT 1+1 AS result');
 
     } catch (error) {
-        logger.error(error.message, { error }); // 👈 9
-        throw new Error('Could not initialize the data layer'); // 👈 10
+        logger.error(error.message, { error }); 
+        throw new Error('Could not initialize the data layer');
     }
     try {
         await knexInstance.migrate.latest();
@@ -73,8 +65,6 @@
     logger.info('Successfully initialized connection to the database'); // 👈 9
 
     if (isProduction) {
-        // 👈 2
-        // 👇 3
         try {
           await knexInstance.seed.run();
         } catch (error) {
@@ -83,10 +73,10 @@
           });
         }
       }
-    return knexInstance; // 👈 7
+    return knexInstance; 
     }
 
-    // 👇 11
+    
     function getKnex() {
     if (!knexInstance)
         throw new Error(
@@ -106,7 +96,7 @@
       logger.info('Database connection closed');
     }
 
-    // 👇 12
+    
     const tables = Object.freeze({
     collection: 'Collection',
     user: 'User',
@@ -117,8 +107,8 @@
     });
 
     module.exports = {
-    initializeData, // 👈 3
-    getKnex, // 👈 11
+    initializeData,
+    getKnex, 
     tables,
-    shutdownData // 👈 12
+    shutdownData 
     };

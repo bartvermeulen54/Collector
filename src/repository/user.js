@@ -34,19 +34,30 @@ const findByEmail = (email) => {
   return getKnex()(tables.user).where('email', email).first();
 };
 
-/**
- * Create a new user with the given `name`.
- *
- * @param {object} user - User to create.
- * @param {string} user.name - Name of the user.
- */
-const create = async ({ name, email,
-passwordHash, 
-roles, }) => {
+const generateRandomString = (length) => {
+  const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  let result = '';
+
+  for (let i = 0; i < length; i++) {
+    const randomIndex = Math.floor(Math.random() * characters.length);
+    result += characters.charAt(randomIndex);
+  }
+
+  return result;
+};
+
+const create = async ({ name, email, passwordHash, roles }) => {
   try {
-    const [id] = await getKnex()(tables.user).insert({
-      name,email,password_hash: passwordHash,roles: JSON.stringify(roles), 
+    const id = generateRandomString(10); // Adjust the length as needed
+
+    await getKnex()(tables.user).insert({
+      id,
+      name,
+      email,
+      password_hash: passwordHash,
+      roles: JSON.stringify(roles),
     });
+
     return id;
   } catch (error) {
     getLogger().error('Error in create', {

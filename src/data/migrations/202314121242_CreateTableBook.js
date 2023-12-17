@@ -8,7 +8,7 @@ module.exports={
             table.string('author',255).notNullable();
             table.string('title',255).notNullable();
             table.string('genre',255).notNullable();
-            table.dateTime('publicationDate');
+            table.date('publicationDate');
             table.integer('collectionId').unsigned().notNullable();
 
             table

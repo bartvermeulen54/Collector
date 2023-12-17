@@ -1,8 +1,7 @@
 const Router = require('@koa/router');
 const bookService = require('../service/book');
-const { create } = require('../repository/book');
-const validate = require('../core/validation'); // 👈 1
-const Joi = require('joi'); // 👈 1
+const validate = require('../core/validation'); 
+const Joi = require('joi');
 const {requireAuthentication}=require('../core/auth')
 
 const getAllBooks = async (ctx) => {
@@ -14,20 +13,22 @@ const getAllBooks = async (ctx) => {
 
 
 const createBook = async (ctx) => {
+  console.log('RestBook')
   const newBook = await bookService.create({
     ...ctx.request.body,
-    // publicationDate: new Date(ctx.request.body.publicationDate),
+    publicationDate: new Date(ctx.request.body.publicationDate),
   });
   ctx.status = 201;
   ctx.body = newBook;
 };
 createBook.validationScheme = {
-  body: { // 👈 2
-    title: Joi.string(),
-    genre: Joi.string(),
-    author: Joi.string(),
-    collectionId: Joi.number().integer().positive(),
-  },
+  body: Joi.object({
+    title: Joi.string().required(),
+    genre: Joi.string().required(),
+    author: Joi.string().required(),
+    collectionId: Joi.number().integer().positive().required(),
+    publicationDate: Joi.date().allow(null).optional(),
+  }),
 };
 
 const getBookByCollectionId = async (ctx) => {
@@ -38,7 +39,7 @@ const getBookByCollectionId = async (ctx) => {
 getBookByCollectionId.validationScheme = {
   params: Joi.object({
     id: Joi.number().integer().positive(),
-  }), // 👈 3
+  }), 
 };
 
 const updateBook = async (ctx) => {
@@ -52,18 +53,15 @@ updateBook.validationScheme={
   params: {
     id: Joi.number().integer().positive(),
   },
-  body: { // 👈 2
+  body: { 
     title: Joi.string(),
     genre: Joi.string(),
     author: Joi.string(),
     collectionId: Joi.number().integer().positive(),
+    publicationDate:Joi.date().allow(null)
   },
 }
-// const getById=async(ctx)=>{
-//   ctx.body = await bookService.getById(ctx.params.id, {
-//     ...ctx.request.body,
 
-// });}
 const deleteBook = async (ctx) => {
   await bookService.deleteById(ctx.params.id);
   ctx.status = 204;
