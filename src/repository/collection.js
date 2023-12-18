@@ -62,14 +62,9 @@ const create=async({collectionName,collectionType,userId})=>{
         })
     return collectionId;
     }
-    const findCount = async () => {
-        const [count] = await getKnex()(tables.collection)
-          .count();
-      
-        return count['count(*)'];
-      };
+    
     
     
 
 
-module.exports={findAll,findById,create,deleteById,updateById,findCount}
+module.exports={findAll,findById,create,deleteById,updateById}

@@ -15,17 +15,19 @@ const getAllMovies = async (ctx) => {
 const createMovie = async (ctx) => {
   const newMovie = await movieService.create({
     ...ctx.request.body,
-    // publicationDate: new Date(ctx.request.body.publicationDate),
+    releaseDate: new Date(ctx.request.body.releaseDate),
   });
   ctx.status = 201;
   ctx.body = newMovie;
 };
 createMovie.validationScheme = {
   body: { 
-    title: Joi.string(),
-    genre: Joi.string(),
-    director: Joi.string(),
+    title: Joi.string().required(),
+    genre: Joi.string().required(),
+    director: Joi.string().required(),
     collectionId: Joi.number().integer().positive(),
+    releaseDate: Joi.date().allow(null).optional(),
+
   },
 };
 
@@ -51,11 +53,13 @@ updateMovie.validationScheme={
   params: {
     id: Joi.number().integer().positive(),
   },
-  body: { // 👈 2
+  body: {
     title: Joi.string(),
     genre: Joi.string(),
     director: Joi.string(),
     collectionId: Joi.number().integer().positive(),
+    releaseDate:Joi.date().allow(null)
+
   },
 }
 // const getById=async(ctx)=>{

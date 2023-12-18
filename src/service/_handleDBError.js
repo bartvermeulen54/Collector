@@ -2,6 +2,8 @@ const ServiceError = require('../core/serviceError');
 
 const handleDBError = (error) => {
   const { code = '', sqlMessage } = error;
+  console.error('Database Error Code:', code);
+  console.error('SQL Message:', sqlMessage);
 
   if (code === 'ER_DUP_ENTRY') {
     switch (true) {
@@ -23,12 +25,15 @@ const handleDBError = (error) => {
       case sqlMessage.includes('fk_collection_user'):
         return ServiceError.notFound('This user does not exist');
       case sqlMessage.includes('fk_collection_book'):
-        return ServiceError.notFound('This place does not exist');
+        return ServiceError.notFound('This book does not exist');
     }
   }
-
+  if (code === 'ER_PARSE_ERROR' && sqlMessage.includes('for key')) {
+    // Customize this message according to your requirements
+    return ServiceError.notFound('The specified book ID does not exist');
+  }
   // Return error because we don't know what happened
-  return error;
+  return ServiceError.validationFailed('An unexpected database error occurred');
 };
 
 module.exports = handleDBError;

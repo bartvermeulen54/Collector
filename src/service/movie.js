@@ -1,6 +1,6 @@
 const movieRepo=require('../repository/movie')
-const ServiceError = require('../core/serviceError'); // 👈 1
-const handleDBError = require('./_handleDBError'); // 👈 1
+const ServiceError = require('../core/serviceError'); 
+const handleDBError = require('./_handleDBError'); 
 
 const getAll=async()=>{
     const movies=await movieRepo.findAll();
@@ -14,23 +14,38 @@ const getById=async(id)=>{
 const getByCollectionId=async(id)=>{
     const movies = await movieRepo.findByCollectionId(id);
     console.log('test',id)
-    if (!movies) {
-        throw ServiceError.notFound(`There is no movie with id ${id}`, { id });
+    if (movies.length===0) {
+        throw ServiceError.notFound(`There are no movies with collectionId ${id}`, { id });
       }
     
       return {movies};
 
 }
 
-const updateById=async(id,{title , director, genre,collectionId})=>{
-console.log('ttezarestservice')
-await movieRepo.updateById(id,{title ,genre, director, collectionId});
-return getById(id);
+const updateById=async(id,{title , director, genre,collectionId,releaseDate})=>{
+    try {
+    
+        await movieRepo.updateById(id,{genre ,title, director, collectionId,releaseDate});
+    return ([genre ,title, director, collectionId, releaseDate]);
+    
+    } catch (error) {
+        throw ServiceError.notFound(`Movie with ID ${id} not found`, { id })
+          
+    }
+    
+
+    
 }
+
 const deleteById=async(id)=>{
-await movieRepo.deleteById(id);
+    try {
+        await movieRepo.deleteById(id);
+
+    } catch (error) {
+        throw ServiceError.notFound(`Movie with ID ${id} not found`, { id })
+    }
 }
-const create=async({ director,title, genre,collectionId})=>
+const create=async({ director,title, genre,collectionId,releaseDate})=>
 {
     try {
         const newMovie=await movieRepo.create({
@@ -38,11 +53,12 @@ const create=async({ director,title, genre,collectionId})=>
             director,
             title,
             genre,
-            collectionId    
+            collectionId   ,
+            releaseDate
         }); 
-        return  getByCollectionId(newMovie);
+        return  newMovie;
     } catch (error) {
-        throw handleDBError(error); // 👈 4
+        throw handleDBError(error);
       }
 };
 

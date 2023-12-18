@@ -1,14 +1,14 @@
 const config = require('config');
 const bodyParser = require('koa-bodyparser');
 const koaCors = require('@koa/cors');
-const emoji = require('node-emoji'); // 👈 1
-const { getLogger } = require('./logging'); // 👈 1
-const ServiceError = require('./serviceError'); // 👈 1
+const emoji = require('node-emoji'); 
+const { getLogger } = require('./logging'); 
+const ServiceError = require('./serviceError');
 const koaHelmet = require('koa-helmet');
 
 const CORS_ORIGINS = config.get('cors.origins');
 const CORS_MAX_AGE = config.get('cors.maxAge');
-const NODE_ENV = config.get('env'); // 👈 2
+const NODE_ENV = config.get('env'); 
 
 /**
  * Install all required middlewares in the given app.
@@ -30,9 +30,9 @@ module.exports = function installMiddleware(app) {
     })
   );
   app.use(async (ctx, next) => {
-    getLogger().info(`${emoji.get('fast_forward')} ${ctx.method} ${ctx.url}`); // 👈 3
+    getLogger().info(`${emoji.get('fast_forward')} ${ctx.method} ${ctx.url}`); 
   
-    // 👇 4
+    
     const getStatusEmoji = () => {
       if (ctx.status >= 500) return emoji.get('skull');
       if (ctx.status >= 400) return emoji.get('x');
@@ -41,13 +41,13 @@ module.exports = function installMiddleware(app) {
       return emoji.get('rewind');
     };
   
-    // 👇 6
+  
     try {
-      await next(); // 👈 5
+      await next(); 
   
       getLogger().info(
         `${getStatusEmoji()} ${ctx.method} ${ctx.status} ${ctx.url}`
-      ); // 👈 5
+      ); 
     } catch (error) {
       getLogger().error(
         `${emoji.get('x')} ${ctx.method} ${ctx.status} ${ctx.url}`,
@@ -67,18 +67,18 @@ app.use(koaHelmet());
 
   app.use(async (ctx, next) => {
     try {
-      await next(); // 👈 4
+      await next(); 
     } catch (error) {
-      getLogger().error('Error occured while handling a request', { error }); // 👈 5
-      let statusCode = error.status || 500; // 👈 6
-      let errorBody = { // 👈 6
+      getLogger().error('Error occured while handling a request', { error }); 
+      let statusCode = error.status || 500; 
+      let errorBody = { 
         code: error.code || 'INTERNAL_SERVER_ERROR',
         message: error.message,
         details: error.details || {},
         stack: NODE_ENV !== 'production' ? error.stack : undefined,
       };
   
-      // 👇 7
+      
       if (error instanceof ServiceError) {
         if (error.isNotFound) {
           statusCode = 404;
@@ -96,12 +96,12 @@ app.use(koaHelmet());
           }
       }
   
-      ctx.status = statusCode; // 👈 8
-      ctx.body = errorBody; // 👈 8
+      ctx.status = statusCode; 
+      ctx.body = errorBody; 
     }
   });
   
-  // 👇 9
+  
   // Handle 404 not found with uniform response
   app.use(async (ctx, next) => {
     await next();

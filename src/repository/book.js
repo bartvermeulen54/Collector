@@ -21,10 +21,10 @@ const findByGenre=async(genre)=>{
     .select()
     .where(`${tables.book}.genre`, genre)
 }
-const getById=async(id)=>{
-  return await getKnex()(tables.book)
-  .select().where(`${tables.book}.bookId`, id)
-}
+// const getById=async(id)=>{
+//   return await getKnex()(tables.book)
+//   .select().where(`${tables.book}.bookId`, id)
+// }
 /**
  * Create a new transaction.
  *
@@ -50,17 +50,31 @@ const create=async({author,title,genre,collectionId,publicationDate})=>{
             
            
           });
-        return  id;
-      } catch (e) {
-        console.error(e);
-        throw new Error('Failed to create book');
-          };
+        return  [author,title,genre,collectionId,publicationDate,id];
+      } catch (error) {
+        getLogger().error('Error updating book',{error,});throw error;  };
+      
        
       }
-    const deleteById=async(id)=>{
-        return await getKnex()(tables.book)
-        .where(`${tables.book}.bookId`,id)
-        .del();
+      const deleteById = async (id) => {
+        try {
+          const result = await getKnex()(tables.book)
+            .where(`${tables.book}.bookId`, id)
+            .del();
+      
+          if (result === 0) {
+            throw new Error(`Book with ID ${id} not found`);
+          }
+      
+          return result;
+        } catch (error) {
+          getLogger().error('Error in deleteById', {
+            error,
+          });
+          throw error;
+        
+      };
+       
     }
     /**
  * Upadate a book.
@@ -74,15 +88,25 @@ const create=async({author,title,genre,collectionId,publicationDate})=>{
  * 
  * @returns {Promise<number>} Created book's id
  */
-    const updateById=async(id,{genre, title,author,collectionId})=>{
-      console.log('tteza')
-    await getKnex()(tables.book)
-        .where(`${tables.book}.bookId`,id)
-        .update({
-            genre,title,author,collectionId
-        })
-    }
-    const findCount = async () => {
+    const updateById = async (id, { genre, title, author, collectionId, publicationDate }) => {
+      try {
+       result= await getKnex()(tables.book)
+          .where(`${tables.book}.bookId`, id)
+          .update({ genre, title, author, collectionId, publicationDate });
+    
+        if (result === 0) {
+        throw new Error(`Book with ID ${id} not found`);
+        } else {
+          getLogger().info(`Updated ${result} row(s) for book with ID ${id}`);
+        }
+      
+      } catch (error) {
+        
+        getLogger().error('Error updating book', { error });
+        throw error;
+      }
+    };
+  const findCount = async () => {
         const [count] = await getKnex()(tables.book)
           .count();
       
@@ -92,4 +116,4 @@ const create=async({author,title,genre,collectionId,publicationDate})=>{
     
 
 
-module.exports={findAll,findByCollectionId,findByGenre,create,deleteById,updateById,findCount,getById}
+module.exports={findAll,findByCollectionId,findByGenre,create,deleteById,updateById,findCount}

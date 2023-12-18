@@ -21,7 +21,7 @@ const getById=async(id)=>{
   .select().where(`${tables.movie}.movieId`, id)
 }
 
-const create=async({director,title,genre,collectionId})=>{
+const create=async({director,title,genre,collectionId,releaseDate})=>{
   console.log(collectionId)
     try {
         const [id] = await getKnex()(tables.movie)
@@ -29,31 +29,62 @@ const create=async({director,title,genre,collectionId})=>{
             director,
             title,
             genre,
-            collectionId
+            collectionId,
+            releaseDate
             
            
           });
-        return  id;
+        return  [director,title,genre,collectionId,releaseDate,id];
       } catch (e) {
         console.error(e);
         throw new Error('Failed to create movie');
           };
        
       }
+     
     const deleteById=async(id)=>{
-        return await getKnex()(tables.movie)
+      try {
+        const result=await getKnex()(tables.movie)
         .where(`${tables.movie}.movieId`,id)
         .del();
+        if (result === 0) {
+          throw new Error(`Movie with ID ${id} not found`);
+        }
+    
+        return result;
+      } catch (error) {
+        getLogger().error('Error in deleteById', {
+          error,
+        });
+        throw error;
+      }
     }
+    
    
-    const updateById=async(id,{genre, title,director,collectionId})=>{
-      console.log('tteza')
-    await getKnex()(tables.movie)
-        .where(`${tables.movie}.movieId`,id)
-        .update({
-            genre,title,director,collectionId
-        })
-    }
+const updateById=async(id,{genre, title,director,collectionId,releaseDate})=>{
+try {
+  const result= await getKnex()(tables.movie)
+  .where(`${tables.movie}.movieId`,id)
+  .update({
+      genre,title,director,collectionId,releaseDate
+  });
+  getLogger().info(`Updated ${result} row(s) for movie with ID ${id}`);
+
+  // if (result === 0) {
+  //   throw new Error(`Movie with ID ${id} not found`);
+  //   } else {
+  //     getLogger().info(`Updated ${result} row(s) for movie with ID ${id}`);
+  //   }
+
+  } catch (error) {
+    
+    getLogger().error('Error updating book', { error });
+    throw error;
+  }
+};
+   
+     
+       
     const findCount = async () => {
         const [count] = await getKnex()(tables.movie)
           .count();

@@ -2,8 +2,8 @@ const Router = require('@koa/router');
 const Joi = require('joi');
 const userService = require('../service/user');
 const validate = require('../core/validation');
-const { requireAuthentication, makeRequireRole } = require('../core/auth'); // 👈 2
-const Role = require('../core/roles'); // 👈 4
+const { requireAuthentication, makeRequireRole } = require('../core/auth'); 
+const Role = require('../core/roles'); 
 
 
 const getAllUsers = async (ctx) => {
@@ -13,11 +13,11 @@ const getAllUsers = async (ctx) => {
 getAllUsers.validationScheme = null;
 
 const login = async (ctx) => {
-    const { email, password } = ctx.request.body; // 👈 2
-    const token = await userService.login(email, password); // 👈 3
-    ctx.body = token; // 👈 4
+    const { email, password } = ctx.request.body; 
+    const token = await userService.login(email, password); 
+    ctx.body = token; 
   };
-  login.validationScheme = { // 👈 5
+  login.validationScheme = { 
     body: {
       email: Joi.string().email(),
       password: Joi.string(),
@@ -59,9 +59,9 @@ const getUserById = async (ctx) => {
   ctx.body = user;
 };
 getUserById.validationScheme = {
-  params: {
+  params: Joi.object({
     id: Joi.string()
-  },
+  }),
 };
 
 const updateUserById = async (ctx) => {
@@ -71,9 +71,9 @@ const updateUserById = async (ctx) => {
   
 };
 updateUserById.validationScheme = {
-  params: {
+  params:Joi.object ({
     id: Joi.string()
-  },
+  }),
   body: {
     name: Joi.string().max(255),
     password: Joi.string().min(8).max(30),
@@ -87,7 +87,7 @@ const deleteUserById = async (ctx) => {
 };
 deleteUserById.validationScheme = {
   params: {
-    id: Joi.number().integer().positive(),
+    id: Joi.string()
   },
 };
 
@@ -97,10 +97,10 @@ module.exports = function installUsersRoutes(app) {
       prefix: '/users',
     });
   
-    router.post('/login', validate(login.validationScheme), login); // 👈 1
-    router.post('/register', validate(register.validationScheme), register); // 👈 1
+    router.post('/login', validate(login.validationScheme), login);
+    router.post('/register', validate(register.validationScheme), register); 
   
-    const requireAdmin = makeRequireRole(Role.ADMIN); // 👈 4
+    const requireAdmin = makeRequireRole(Role.ADMIN); 
   
     router.get(
       '/',

@@ -1,30 +1,30 @@
 const userService = require('../service/user');
 
-// 👇 1
+
 const requireAuthentication = async (ctx, next) => {
-  const { authorization } = ctx.headers; // 👈 3
+  const { authorization } = ctx.headers; 
   console.log('Received Authorization Header:', authorization);
 
-  // 👇 4
+  
   const { authToken, ...session } = await userService.checkAndParseSession(
     authorization
   );
 
-  ctx.state.session = session; // 👈 5
-  ctx.state.authToken = authToken; // 👈 6
+  ctx.state.session = session; 
+  ctx.state.authToken = authToken; 
 
-  return next(); // 👈 7
+  return next(); 
 };
 
-// 👇 2
-const makeRequireRole = (role) => async (ctx, next) => {
-  const { roles = [] } = ctx.state.session; // 👈 8
 
-  userService.checkRole(role, roles); // 👈 9
-  return next(); // 👈 10
+const makeRequireRole = (role) => async (ctx, next) => {
+  const { roles = [] } = ctx.state.session;
+
+  userService.checkRole(role, roles);
+  return next(); 
 };
 
 module.exports = {
-  requireAuthentication, // 👈 1
-  makeRequireRole, // 👈 2
+  requireAuthentication, 
+  makeRequireRole, 
 };

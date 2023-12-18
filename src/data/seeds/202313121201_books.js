@@ -1,10 +1,10 @@
 const { tables } = require('..');
 
 module.exports = {
-  // 👇 1
+
   seed: async (knex) => {
     // first delete all entries
-    await knex(tables.book).delete(); // 👈 2
+    await knex(tables.book).delete();
 
     // then add the fresh places
     await knex(tables.book).insert([
@@ -17,6 +17,6 @@ module.exports = {
       { author: 'sanderson', title: 'stormlight' ,genre:'fantasy',collectionId:3},
       { author: 'sanderson', title: 'stormlight' ,genre:'fantasy',collectionId:1},
 
-    ]); // 👈 3
+    ]);
   },
 };

@@ -1,10 +1,10 @@
 const userRepository = require('../repository/user');
-const config = require('config'); // 👈 7
-const { getLogger } = require('../core/logging'); // 👈 4
+const config = require('config'); 
+const { getLogger } = require('../core/logging');
 const ServiceError = require('../core/serviceError');
 const handleDBError = require('./_handleDBError');
-const { hashPassword, verifyPassword } = require('../core/password'); // 👈 4
-const { generateJWT,verifyJWT } = require('../core/jwt'); // 👈 7
+const { hashPassword, verifyPassword } = require('../core/password'); 
+const { generateJWT,verifyJWT } = require('../core/jwt'); 
 const makeExposedUser = ({ id, name, email, roles }) => ({
     id,
     name,
@@ -12,30 +12,30 @@ const makeExposedUser = ({ id, name, email, roles }) => ({
     roles,
   });
   const checkAndParseSession = async (authHeader) => {
-    // 👇 1
+    
     if (!authHeader) {
       throw ServiceError.unauthorized('You need to be signed in');
     } 
   
-    // 👇 2
+    
     if (!authHeader.startsWith('Bearer ')) {
       throw ServiceError.unauthorized('Invalid authentication token');
     }
   
-    const authToken = authHeader.substring(7); // 👈 3
+    const authToken = authHeader.substring(7); 
     try {
-      const { roles, userId } = await verifyJWT(authToken); // 👈 5
+      const { roles, userId } = await verifyJWT(authToken); 
   
   
       return {
         userId,
         roles,
         authToken,
-      }; // 👈 6
+      }; 
     } catch (error) {
       getLogger().error(error.message, { error });
       throw new Error(error.message);
-    } // 👈 4
+    } 
   };
   
   // ...
@@ -43,22 +43,22 @@ const makeExposedUser = ({ id, name, email, roles }) => ({
     checkAndParseSession,
     // ...
   };
-const Role = require('../core/roles'); // 👈 3
+const Role = require('../core/roles');
 
   const makeLoginData = async (user) => {
-    const token = await generateJWT(user); // 👈 7
+    const token = await generateJWT(user); 
     return {
       user: makeExposedUser(user),
       token,
-    }; // 👈 8
+    }; 
   };
   
   
-  // 👇 1
-  const login = async (email, password) => {
-    const user = await userRepository.findByEmail(email); // 👈 2
   
-    // 👇 3
+  const login = async (email, password) => {
+    const user = await userRepository.findByEmail(email); 
+  
+    
     if (!user) {
       // DO NOT expose we don't know the user
       throw ServiceError.unauthorized(
@@ -66,9 +66,9 @@ const Role = require('../core/roles'); // 👈 3
       );
     }
   
-    const passwordValid = await verifyPassword(password, user.password_hash); // 👈 4
+    const passwordValid = await verifyPassword(password, user.password_hash); 
   
-    // 👇 5
+  
     if (!passwordValid) {
       // DO NOT expose we know the user but an invalid password was given
       throw ServiceError.unauthorized(
@@ -76,15 +76,15 @@ const Role = require('../core/roles'); // 👈 3
       );
     }
   
-    return await makeLoginData(user); // 👈 6
+    return await makeLoginData(user); 
   };
   const checkRole = (role, roles) => {
-    const hasPermission = roles.includes(role); // 👈 1
+    const hasPermission = roles.includes(role); 
   
     if (!hasPermission) {
       throw ServiceError.forbidden(
         'You are not allowed to view this part of the application'
-      ); // 👈 2
+      ); 
     }
   };
   
@@ -122,11 +122,11 @@ const getById = async (id) => {
  */
 const register = async ({
     name,
-    email, // 👈 1
-    password, // 👈 1
+    email, 
+    password, 
   }) => {
     try {
-      const passwordHash = await hashPassword(password); // 👈 2
+      const passwordHash = await hashPassword(password); 
   
       const userId = await userRepository.create({
         name,
@@ -134,8 +134,8 @@ const register = async ({
         passwordHash,
         roles: [Role.USER],
     });
-    const user = await userRepository.findById(userId); // 👈 4
-    return await makeLoginData(user); // 👈 5
+    const user = await userRepository.findById(userId); 
+    return await makeLoginData(user); 
 
 } catch (error) {
       throw handleDBError(error);
@@ -161,7 +161,7 @@ const updateById = async (id, { name }) => {
 /**
  * Delete an existing user.
  *
- * @param {number} id - Id of the user to delete.
+ * @param {string} id - Id of the user to delete.
  */
 const deleteById = async (id) => {
   try {

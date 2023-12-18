@@ -19,7 +19,7 @@ const findCount = async () => {
 /**
  * Find a user with the given id.
  *
- * @param {number} id - The id to search for.
+ * @param {string} id - The id to search for.
  */
 const findById = (id) => {
   return getKnex()(tables.user).where('id', id).first();
@@ -70,7 +70,7 @@ const create = async ({ name, email, passwordHash, roles }) => {
 /**
  * Update a user with the given `id`.
  *
- * @param {number} id - Id of the user to update.
+ * @param {string} id - Id of the user to update.
  * @param {object} user - User to save.
  * @param {string} user.name - Name of the user.
  */
@@ -79,6 +79,7 @@ const updateById = async (id, { name, email }) => {
     await getKnex()(tables.user)
       .update({
         name,
+        email
       })
       .where('id', id);
     return id;
@@ -93,7 +94,7 @@ const updateById = async (id, { name, email }) => {
 /**
  * Update a user with the given `id`.
  *
- * @param {number} id - Id of the user to delete.
+ * @param {string} id - Id of the user to delete.
  */
 const deleteById = async (id) => {
   try {

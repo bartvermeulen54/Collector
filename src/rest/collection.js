@@ -6,6 +6,7 @@ const {requireAuthentication}=require('../core/auth')
 
 const getAllCollections = async (ctx) => {
   const { userId } = ctx.state.session;
+  console.log(ctx.state.session)
   ctx.body = await collectionService.getAll(userId);}
 getAllCollections.validationScheme = null;
 

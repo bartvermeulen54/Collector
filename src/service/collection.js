@@ -4,8 +4,8 @@ const handleDBError = require('./_handleDBError'); // 👈 1
 
 const getAll=async(userId)=>{
     const collections=await collectionRepo.findAll(userId);
-    const count=await collectionRepo.findCount();
-    return {collections,count};
+    // const count=await collectionRepo.findCount();
+    return {collections};
 }
 const getById=async(id)=>{
     const collections = await collectionRepo.findById(id);

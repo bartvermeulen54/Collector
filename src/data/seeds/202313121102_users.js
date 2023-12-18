@@ -14,7 +14,7 @@ module.exports = {
         email: 'thomas.aelbrecht@hogent.be',
         password_hash:
           '$argon2id$v=19$m=131072,t=6,p=1$9AMcua9h7va8aUQSEgH/TA$TUFuJ6VPngyGThMBVo3ONOZ5xYfee9J1eNMcA5bSpq4',
-        roles: JSON.stringify([Role.ADMIN, Role.USER]), // 👈
+        roles: JSON.stringify([Role.ADMIN, Role.USER]),
       },
       {
         id: '7f28c5f9-d711-4cd6-ac15-d13d71abff81',
@@ -22,7 +22,7 @@ module.exports = {
         email: 'pieter.vanderhelst@hogent.be',
         password_hash:
           '$argon2id$v=19$m=131072,t=6,p=1$9AMcua9h7va8aUQSEgH/TA$TUFuJ6VPngyGThMBVo3ONOZ5xYfee9J1eNMcA5bSpq4',
-        roles: JSON.stringify([Role.USER]), // 👈
+        roles: JSON.stringify([Role.USER]),
       },
       {
         id: '7f28c5f9-d711-4cd6-ac15-d13d71abff82',
@@ -30,7 +30,7 @@ module.exports = {
         email: 'karine.samyn@hogent.be',
         password_hash:
           '$argon2id$v=19$m=131072,t=6,p=1$9AMcua9h7va8aUQSEgH/TA$TUFuJ6VPngyGThMBVo3ONOZ5xYfee9J1eNMcA5bSpq4',
-        roles: JSON.stringify([Role.USER]), // 👈
+        roles: JSON.stringify([Role.USER]),
       },
     ]);
   },

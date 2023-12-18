@@ -27,7 +27,7 @@ const globalSetup = async () => {
     console.log('Inserting test users...');
     await knex(tables.user).insert([
       {
-        id: 1,
+        id: "ezaf",
         name: 'Test User',
         email: 'test.user@hogent.be',
         password_hash:
@@ -35,7 +35,7 @@ const globalSetup = async () => {
         roles: JSON.stringify([Role.USER]),
       },
       {
-        id: 2,
+        id: "azef",
         name: 'Admin User',
         email: 'admin.user@hogent.be',
         password_hash:

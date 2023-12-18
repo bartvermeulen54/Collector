@@ -1,13 +1,15 @@
-const { shutdownData, getKnex, tables } = require('../../src/data'); // 👈 2 en 3
+const { shutdownData, getKnex, tables } = require('../../src/data');
 
-// 👇 1
+
+
 const globalTeardown = async () => {
   // Remove any leftover data
-  await getKnex()(tables.user).delete(); // 👈 2
-  await getKnex()(tables.book).delete(); // 👈 2
-  await getKnex()(tables.collection_book).delete(); // 👈 2
+  await getKnex()(tables.user).del();
+  await getKnex()(tables.book).del();
+  await getKnex()(tables.collection).del();
+  await getKnex()(tables.movie).del();
 
   // Close database connection
-  await shutdownData(); // 👈 3
+  await shutdownData(); 
 };
 module.exports=globalTeardown;
