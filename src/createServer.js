@@ -9,7 +9,7 @@ const NODE_ENV = config.get('env');
 const LOG_LEVEL = config.get('log.level');
 const LOG_DISABLED = config.get('log.disabled');
 
-module.exports = async function createServer() { // 👈 1
+module.exports = async function createServer() { 
   initializeLogger({
     level: LOG_LEVEL,
     disabled: LOG_DISABLED,
@@ -26,7 +26,7 @@ module.exports = async function createServer() { // 👈 1
 
   installRest(app);
 
-  // 👇 2
+ 
   return {
     getApp() {
       return app;

@@ -61,11 +61,14 @@ describe('collections', () => {
 
   // Get all collections test
   describe('GET /api/collections', () => {
-    it('should 200 and return all collections', async () => {  
-      const response = await request.get(url)
+    it('should 200 and return all collections', async () => { 
+         
+      const response = await request.get(`${url}`)
         .set('Authorization', authHeader)
-        .send();
-  console.log('eazzaffeaz',response.body)
+        .send({userId:'ezaf'});
+
+        // .send(ezaf);
+  console.log('eazzaffeaz',response.body.details)
       // Assert the response status code
       expect(response.status).toBe(200);
   

@@ -14,9 +14,9 @@ const getAll=async()=>{
 const getByCollectionId=async(id)=>{
     const books = await bookRepo.findByCollectionId(id);
     console.log('test',id)
-    if (books.length===0) {
-        throw ServiceError.notFound(`There are no books with collectionId ${id}`, { id });
-      }
+    // if (books.length===0) {
+    //     throw ServiceError.notFound(`There are no books with collectionId ${id}`, { id });
+    //   }
     
       return {books};
 

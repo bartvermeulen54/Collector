@@ -38,7 +38,7 @@ const findByGenre=async(genre)=>{
  * @returns {Promise<number>} Created book's id
  */
 const create=async({author,title,genre,collectionId,publicationDate})=>{
-  console.log('repoBook',collectionId)
+  console.log('repoBook',publicationDate)
     try {
         const [id] = await getKnex()(tables.book)
           .insert({

@@ -13,10 +13,14 @@ const getAllBooks = async (ctx) => {
 
 
 const createBook = async (ctx) => {
-  console.log('RestBook')
+  let publicationDate = ctx.request.body.publicationDate;
+  if (publicationDate !== null) {
+    publicationDate = new Date(publicationDate);
+  }
+ 
   const newBook = await bookService.create({
     ...ctx.request.body,
-    publicationDate: new Date(ctx.request.body.publicationDate),
+    publicationDate: publicationDate,
   });
   ctx.status = 201;
   ctx.body = newBook;

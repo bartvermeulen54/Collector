@@ -1,6 +1,7 @@
 const {getKnex,tables}=require('../data');
 
 const findAll=async(userId)=>{
+  console.log('repoaerz',userId)
     return await getKnex()(tables.collection)
     .where(`${tables.collection}.userId`, userId)
     .select()

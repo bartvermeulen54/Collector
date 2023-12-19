@@ -22,7 +22,7 @@ const getById=async(id)=>{
 }
 
 const create=async({director,title,genre,collectionId,releaseDate})=>{
-  console.log(collectionId)
+  console.log("Date///",releaseDate)
     try {
         const [id] = await getKnex()(tables.movie)
           .insert({

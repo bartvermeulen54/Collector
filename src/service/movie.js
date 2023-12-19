@@ -14,9 +14,9 @@ const getById=async(id)=>{
 const getByCollectionId=async(id)=>{
     const movies = await movieRepo.findByCollectionId(id);
     console.log('test',id)
-    if (movies.length===0) {
-        throw ServiceError.notFound(`There are no movies with collectionId ${id}`, { id });
-      }
+    // if (movies.length===0) {
+    //     throw ServiceError.notFound(`There are no movies with collectionId ${id}`, { id });
+    //   }
     
       return {movies};
 

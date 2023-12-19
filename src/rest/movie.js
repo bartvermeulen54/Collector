@@ -13,9 +13,14 @@ const getAllMovies = async (ctx) => {
 
 
 const createMovie = async (ctx) => {
+  let releaseDate = ctx.request.body.releaseDate;
+  if (releaseDate !== null) {
+    releaseDate = new Date(releaseDate);
+  }
+ 
   const newMovie = await movieService.create({
     ...ctx.request.body,
-    releaseDate: new Date(ctx.request.body.releaseDate),
+    releaseDate: releaseDate,
   });
   ctx.status = 201;
   ctx.body = newMovie;

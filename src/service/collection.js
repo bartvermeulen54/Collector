@@ -1,6 +1,6 @@
 const collectionRepo=require('../repository/collection')
-const ServiceError = require('../core/serviceError'); // 👈 1
-const handleDBError = require('./_handleDBError'); // 👈 1
+const ServiceError = require('../core/serviceError');
+const handleDBError = require('./_handleDBError'); 
 
 const getAll=async(userId)=>{
     const collections=await collectionRepo.findAll(userId);
@@ -34,7 +34,7 @@ const create=async({ collectionName,collectionType,userId})=>
         }); 
         return  getById(newBook);
     } catch (error) {
-        throw handleDBError(error); // 👈 4
+        throw handleDBError(error); 
       }
 };
 
