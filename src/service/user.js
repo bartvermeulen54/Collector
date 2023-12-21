@@ -149,9 +149,11 @@ const register = async ({
  * @param {object} user - User to save.
  * @param {string} [user.name] - Name of the user.
  */
-const updateById = async (id, { name }) => {
+const updateById = async (id, { name,password }) => {
   try {
-    await userRepository.updateById(id, { name });
+    const passwordHash = await hashPassword(password); 
+    console.log('hashhhed',passwordHash)
+    await userRepository.updateById(id, { name,passwordHash });
     return getById(id);
   } catch (error) {
     throw handleDBError(error);

@@ -4,7 +4,7 @@ module.exports = {
       disabled: false,
     },port:9000,
     cors: { 
-      origins: ['https://front-collector.onrender.com'],
+      origins: ['http://localhost:5173'],
       maxAge: 3 * 60 * 60,  
     },database: {
       client: 'mysql2',

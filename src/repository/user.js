@@ -74,12 +74,12 @@ const create = async ({ name, email, passwordHash, roles }) => {
  * @param {object} user - User to save.
  * @param {string} user.name - Name of the user.
  */
-const updateById = async (id, { name, email }) => {
+const updateById = async (id, { name, passwordHash }) => {
   try {
     await getKnex()(tables.user)
       .update({
         name,
-        email
+        password_hash:passwordHash
       })
       .where('id', id);
     return id;
