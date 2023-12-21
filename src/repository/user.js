@@ -91,6 +91,7 @@ const updateById = async (id, { name, passwordHash }) => {
   }
 };
 
+
 /**
  * Update a user with the given `id`.
  *
