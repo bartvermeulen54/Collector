@@ -3,7 +3,7 @@
     const {join}=require('path');
     const config = require('config');
     const NODE_ENV = config.get('env');
-    const isProduction = NODE_ENV === 'production';
+    const isDevelopment = NODE_ENV === 'development';
 
     const DATABASE_CLIENT = config.get('database.client');
     const DATABASE_NAME = config.get('database.name');
@@ -12,8 +12,6 @@
     const DATABASE_USERNAME = config.get('database.username');
     const DATABASE_PASSWORD = config.get('database.password');
     
-    console.log(config);
-
     let knexInstance; 
 
     async function initializeData() {
@@ -25,12 +23,12 @@
         connection: {
         host: DATABASE_HOST,
         port: DATABASE_PORT,
-        //   database: DATABASE_NAME,
+          // database: DATABASE_NAME,
         user: DATABASE_USERNAME,
         password:DATABASE_PASSWORD,
-        insecureAuth: isProduction,
+        insecureAuth: isDevelopment,
         },
-        debug:isProduction,
+        debug:isDevelopment,
         migrations:{tableName:'knex_meta',
         directory:join('src','data','migrations')
     }, 
@@ -58,13 +56,14 @@
     try {
         await knexInstance.migrate.latest();
     } catch (error) {
-        logger.error('migrations failed');
+        logger.error('Error migrating the database',{
+          error
+        });
         throw new Error('Migrations failed')
     }
 
-    logger.info('Successfully initialized connection to the database'); // 👈 9
 
-    if (isProduction) {
+    if (isDevelopment) {
         try {
           await knexInstance.seed.run();
         } catch (error) {
@@ -73,6 +72,9 @@
           });
         }
       }
+
+      logger.info('Successfully initialized connection to the database'); 
+
     return knexInstance; 
     }
 

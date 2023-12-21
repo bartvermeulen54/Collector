@@ -1,36 +1,32 @@
-const customEnvironmentVariables = require("./custom-environment-variables");
-
 module.exports = {
-    log: {
-      level: 'info',
-      disabled: false,
-    },cors: { 
-      origins: ['http://localhost:5173'],
-      maxAge: 3 * 60 * 60,  
-    },database: {
-      client: 'mysql2',
-    host: '127.0.0.1',
-    port: 3306,
-    name: 'Collector',
-    username: 'root',
-    password:'root',
+  log: {
+    level: 'info',
+    disabled: false,
+  },port:9000,
+  cors: { 
+    origins: ['http://localhost:5173'], 
+    maxAge: 3 * 60 * 60, 
+  },database: {
+    client: 'mysql',
+    host: 'vichogent.be',
+    port: 40043,
+    name: '212929bv',
+    username: '212929bv',
+    password:'',
     
     
-    
-    
-    
-    }, auth: {jwt: {
+  }, auth: {
+    jwt: {
       secret: 'eenveeltemoeilijksecretdatniemandooitzalradenandersisdesitegehacked',
-      expirationInterval: 60 * 60 * 1000, // ms (1 hour)
-      issuer: 'budget.hogent.be',
-      audience: 'budget.hogent.be',
+      expirationInterval: 60 * 60 * 1000,
+      issuer: 'http://localhost:9000',
+      audience: 'http://localhost:5173/',
     },
-      argon: {
-        saltLength: 16,
-        hashLength: 32,
-        timeCost: 6,
-        memoryCost: 2 ** 17,
-      },
+    argon: {
+      saltLength: 16,
+      hashLength: 32,
+      timeCost: 6,
+      memoryCost: 2 ** 17,
     },
-  };
-  
+  },
+};

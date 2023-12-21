@@ -48,7 +48,7 @@ const generateRandomString = (length) => {
 
 const create = async ({ name, email, passwordHash, roles }) => {
   try {
-    const id = generateRandomString(10); // Adjust the length as needed
+    const id = generateRandomString(10); 
 
     await getKnex()(tables.user).insert({
       id,
