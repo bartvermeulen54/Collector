@@ -5,7 +5,7 @@
   "main": "src/index.js",
   "scripts": {
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "start": "yarn env-cmd nodemon",
+    "start": "env-cmd nodemon",
     "test": "env-cmd -f .env.test jasmine ",
     "test_coverage": "env-cmd -f .env.test nyc --reporter=html jasmine"
   },
