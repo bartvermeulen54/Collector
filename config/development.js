@@ -20,7 +20,7 @@ module.exports = {
     
     }, auth: {jwt: {
       secret: 'eenveeltemoeilijksecretdatniemandooitzalradenandersisdesitegehacked',
-      expirationInterval: 60 * 60 * 10000, 
+      expirationInterval: 60 * 60 * 1000, 
       issuer: 'http://localhost:9000',
       audience: 'http://localhost:5173',
     },
