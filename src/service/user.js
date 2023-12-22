@@ -17,7 +17,6 @@ const makeExposedUser = ({ id, name, email, roles }) => ({
       throw ServiceError.unauthorized('You need to be signed in');
     } 
   
-    
     if (!authHeader.startsWith('Bearer ')) {
       throw ServiceError.unauthorized('Invalid authentication token');
     }
@@ -25,8 +24,7 @@ const makeExposedUser = ({ id, name, email, roles }) => ({
     const authToken = authHeader.substring(7); 
     try {
       const { roles, userId } = await verifyJWT(authToken); 
-  
-  
+
       return {
         userId,
         roles,
@@ -37,7 +35,6 @@ const makeExposedUser = ({ id, name, email, roles }) => ({
       throw new Error(error.message);
     } 
   };
-  
   // ...
   module.exports = {
     checkAndParseSession,
@@ -60,7 +57,6 @@ const Role = require('../core/roles');
   
     
     if (!user) {
-      // DO NOT expose we don't know the user
       throw ServiceError.unauthorized(
         'The given email and password do not match'
       );
@@ -70,7 +66,6 @@ const Role = require('../core/roles');
   
   
     if (!passwordValid) {
-      // DO NOT expose we know the user but an invalid password was given
       throw ServiceError.unauthorized(
         'The given email and password do not match'
       );
@@ -119,6 +114,8 @@ const getById = async (id) => {
  *
  * @param {object} user - User to save.
  * @param {string} [user.name] - Name of the user.
+ * @param {string} [user.password] - Password of the user.
+ * @param {string} [user.email] - Email of the user.
  */
 const register = async ({
     name,
@@ -148,6 +145,8 @@ const register = async ({
  * @param {number} id - Id of the user to update.
  * @param {object} user - User to save.
  * @param {string} [user.name] - Name of the user.
+ * @param {string} [user.password] - Password of the user.
+
  */
   const updateById = async (id, { name,password }) => {
     try {

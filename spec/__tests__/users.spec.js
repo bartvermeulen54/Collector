@@ -1,5 +1,4 @@
-const { withServer, login, loginAdmin } = require('./supertest.setup'); 
-const { testAuthHeader } = require('./common/auth');
+const { withServer, loginAdmin } = require('./supertest.setup'); 
 const { tables } = require('../../src/data');
 const globalSetup=require('../support/global.setup');
 const globalTeardown = require('../support/globalTeardown');
@@ -168,7 +167,6 @@ describe('users', () => {
     const usersToDelete = [];
 
     afterAll(async () => {
-      // Delete the update users
       await knex(tables.user)
         .whereIn('id', usersToDelete)
         .delete();
@@ -182,7 +180,6 @@ describe('users', () => {
             email:'Els@hogent.com',
             password:'testeazzzeaz',
         });
-        console.log(response.body)
 
       expect(response.statusCode).toBe(200);
       expect(response.body.user.id).toBeTruthy();
@@ -209,6 +206,7 @@ describe('users', () => {
   });
 });
 
+//Put tests
   describe('PUT /api/users/:id', () => {
 
     beforeAll(async () => {
@@ -216,7 +214,6 @@ describe('users', () => {
     });
 
     afterAll(async () => {
-      // Delete the update users
       await knex(tables.user)
         .whereIn('id', dataToDelete.users)
         .delete();
@@ -229,15 +226,15 @@ describe('users', () => {
           name: 'Changed name',
           password:'ezafazfeamkkjn'
         });
-console.log(response.body)
-      expect(response.statusCode).toBe(200);
-      expect(response.body).toEqual({
-        id: 'efza465462',
-        name: 'Changed name',
-        email: 'Tom@hotmail.com',
-        password_hash: 'test',
-        roles: 'user'
-      });
+expect(response.statusCode).toBe(200);
+
+expect(response.body.name).toBe('Changed name');
+
+expect(response.body.password_hash).not.toBe(data.users[2].password_hash);
+
+expect(response.body.id).toBe('efza465462');
+expect(response.body.email).toBe('Tom@hotmail.com');
+expect(response.body.roles).toBe('user');
     });
 
     it('should 400 when missing name', async () => {
@@ -259,7 +256,6 @@ console.log(response.body)
         password:'zaeeeeeeee'
       })
       .set('Authorization', authHeader);
-console.log(response.body)
       expect(response.statusCode).toBe(404);
       expect(response.body).toEqual({
         code: 'NOT_FOUND',
@@ -271,6 +267,7 @@ console.log(response.body)
     });
   });
 
+  //Delete tests
   describe('DELETE /api/users/:id', () => {
 
     beforeAll(async () => {
@@ -300,19 +297,19 @@ console.log(response.body)
       });
     });
 
-    // it('should 400 with not existing user', async () => {
-    //   const response = await request.delete(`${url}/test`)
-    //   .set('Authorization', authHeader);
+    it('should 400 with not existing user', async () => {
+      const response = await request.delete(`${url}/test`)
+      .set('Authorization', authHeader);
 
-    //   expect(response.statusCode).toBe(400);
-    //   expect(response.body).toEqual({
-    //     code: 'VALIDATION_FAILED',
-    //     message: 'An unexpected database error occurred',
-    //     details: {},
-    //     stack: jasmine.any(String)
-    //   });
-    //   expect(response.body.stack).toBeTruthy();
-    // });
+      expect(response.statusCode).toBe(400);
+      expect(response.body).toEqual({
+        code: 'VALIDATION_FAILED',
+        message: 'An unexpected database error occurred',
+        details: {},
+        stack: jasmine.any(String)
+      });
+      expect(response.body.stack).toBeTruthy();
+    });
   });
 
 

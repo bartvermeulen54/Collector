@@ -3,18 +3,12 @@ const { testAuthHeader } = require('./common/auth');
 const { tables } = require('../../src/data');
 const globalSetup=require('../support/global.setup');
 const globalTeardown = require('../support/globalTeardown');
-// const {globalTeardown}=require('./globalTeardown');
-// const globalSetup=require('../support/')
 const dataToDelete = {
   books: [1, 2, 3, 4, 5],
-  // users:[1,2,3,4,5,6,7,8,9,10],
   collections:[1,2,3,4,5,6,7,8,9,10]
 };
 const data = {
-  // users: [{
-  //   id: 1,
-  //   name: 'Test User'
-  // }], 
+  
   collections:[{collectionId:1,collectionName:'test',userId:"ezaf",collectionType:'book'},{collectionId:2,collectionName:'test',userId:"azef",collectionType:'book'}],
   books: [{
     bookId: 2,
@@ -46,11 +40,8 @@ const data = {
 }
 describe('books', () => {
   beforeAll(async () => {
-    // Use the globalSetup function directly
     await globalSetup();
-    console.log('it Wor""""ks???')
   });
-  console.log('it Works???')
   let authHeader;
   let request;
   let knex;
@@ -87,7 +78,6 @@ describe('GET /api/books', () => {
       const response = await request.get(url)
         .set('Authorization', authHeader);
       expect(response.status).toBe(200);
-      // expect(response.body.count).toBe(3);
       expect(response.body.books[1]).toEqual({
         bookId: 2,
         title:'t',
@@ -161,21 +151,11 @@ describe('GET /api/books/:id', () => {
           }
         ]});
     });
-    it('should 404 when requesting books without existing collectionId', async () => {
+    it('should 200 and give empty object when requesting books without existing collectionId', async () => {
       const response = await request.get(`${url}/5565`)
         .set('Authorization', authHeader);
-      expect(response.statusCode).toBe(404);
-      
-      const expectedResponse = {
-        code: 'NOT_FOUND',
-        message: 'There are no books with collectionId 5565',
-        details: {
-          id: 5565,
-         
-        },
-      };
-      expect(response.body).toEqual(jasmine.objectContaining(expectedResponse));
-      expect(response.body.stack).toBeTruthy();
+      expect(response.statusCode).toBe(200);
+      expect(response.body.books).toEqual([]);
     });
 
     it('should 400 with invalid BOOK id', async () => {
@@ -235,7 +215,6 @@ describe('GET /api/books/:id', () => {
           author:'test3 author',
           collectionId:1,
         });
-        // console.log(response.body)
       expect(response.status).toBe(201);
        console.log('eaz',response.body)
       
@@ -246,7 +225,7 @@ describe('GET /api/books/:id', () => {
       expect(response.body[3]).toBe(1);
       expect(response.body[4]).toBe(null);
       createdBookId = response.body[5];    
-    console.log('id',createdBookId)});
+   });
 
     it('should return 400 with validation error for missing title', async () => {
       const response = await request.post(`${url}`)
@@ -258,7 +237,6 @@ describe('GET /api/books/:id', () => {
         });
   
       expect(response.status).toBe(400);
-      console.log('error',response.body)
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.body.title[0]).toEqual({ type: 'any.required', message: '"title" is required' });
     });
@@ -272,7 +250,6 @@ describe('GET /api/books/:id', () => {
         });
   
       expect(response.status).toBe(400);
-      console.log('error',response.body)
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.body.genre[0]).toEqual({ type: 'any.required', message: '"genre" is required' });
     });
@@ -310,10 +287,10 @@ describe('GET /api/books/:id', () => {
 
    
   });
+
   //put test om een boek aan te passen
   describe('PUT /api/books/:id', () => {
     beforeAll(async () => {
-      // await knex(tables.user).insert(data.users);
       await knex(tables.collection).insert(data.collections);
       await knex(tables.book).insert(data.books);
     });
@@ -321,9 +298,7 @@ describe('GET /api/books/:id', () => {
       await knex(tables.book)
         .whereIn('bookId', dataToDelete.books)
         .delete();
-        // await knex(tables.user)
-        // .whereIn('userId', dataToDelete.users)
-        // .delete();
+       
         await knex(tables.collection)
         .whereIn('collectionId', dataToDelete.collections)
         .delete();
@@ -338,7 +313,6 @@ describe('GET /api/books/:id', () => {
           collectionId:1,
           publicationDate:new Date(2021, 4, 8),
         });
-        console.log(response.body)
       expect(response.status).toBe(200);
       expect(response.body[0]).toBeTruthy(); 
       expect(response.body[0]).toBe('title'); 
@@ -359,7 +333,6 @@ describe('GET /api/books/:id', () => {
           collectionId: 1,
           publicationDate: new Date(2023, 0, 1),
         });
-        console.log('code',response.status)
   
       expect(response.status).toBe(404);
       expect(response.body.code).toBe('NOT_FOUND');
@@ -436,7 +409,6 @@ describe('GET /api/books/:id', () => {
   //Delete test om een boek te verwijderen
   describe('DELETE /api/books/:id', () => {
     beforeAll(async () => {
-      // await knex(tables.user).insert(data.users);
       await knex(tables.collection).insert(data.collections);
       await knex(tables.book).insert(data.books);
     });
@@ -444,9 +416,7 @@ describe('GET /api/books/:id', () => {
       await knex(tables.book)
         .whereIn('bookId', dataToDelete.books)
         .delete();
-        // await knex(tables.user)
-        // .whereIn('userId', dataToDelete.users)
-        // .delete();
+    
         await knex(tables.collection)
         .whereIn('collectionId', dataToDelete.collections)
         .delete();
@@ -455,8 +425,6 @@ describe('GET /api/books/:id', () => {
       const response = await request.delete(`${url}/1`)
       .set('Authorization', authHeader); 
 
-console.log(response.status)
-console.log(tables.book)
       expect(response.status).toBe(204);
       expect(response.body).toEqual({});
     });

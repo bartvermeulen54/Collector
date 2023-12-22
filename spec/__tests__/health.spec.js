@@ -1,6 +1,4 @@
 const { withServer, login } = require('./supertest.setup'); 
-const { testAuthHeader } = require('./common/auth');
-const { tables } = require('../../src/data');
 const globalSetup=require('../support/global.setup');
 const globalTeardown = require('../support/globalTeardown');
 const packageJson = require('../../package.json');
@@ -9,9 +7,7 @@ const packageJson = require('../../package.json');
 describe('Health', () => {
     beforeAll(async () => {
       await globalSetup();
-      console.log('it Wor""""ks???')
     });
-    console.log('it Works???')
     let authHeader;
     let request;
     let knex;
@@ -54,7 +50,6 @@ describe('Health', () => {
           const response = await request.get(`${url}/version`);
     
           expect(response.statusCode).toBe(200);
-          console.log('teazf',response.body)
           expect(response.body).toEqual({
             env: 'test',
             version: packageJson.version,

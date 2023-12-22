@@ -6,7 +6,6 @@ function messWithPayload(jwt) {
     Buffer.from(payload, 'base64url').toString()
   );
 
-  // make me admin please ^^
   parsedPayload.roles.push('admin');
 
   const newPayload = Buffer.from(
@@ -26,14 +25,12 @@ async function main() {
   };
 
   const jwt = await generateJWT(fakeUser);
-  // copy and paste the JWT in the textfield on https://jwt.io
-  // inspect the content
+
   console.log('The JWT:', jwt);
 
   let valid = await verifyJWT(jwt);
   console.log('This JWT is', valid ? 'valid' : 'incorrect');
 
-  // Let's mess with the payload
   const messedUpJwt = messWithPayload(jwt);
   console.log('Messed up JWT:', messedUpJwt);
 

@@ -1,5 +1,10 @@
+const { getLogger } = require('../core/logging');
 const {getKnex,tables}=require('../data');
 
+     /**
+ * Get all collections
+ *
+ */
 const findAll=async(userId)=>{
   console.log('repoaerz',userId)
     return await getKnex()(tables.collection)
@@ -7,6 +12,12 @@ const findAll=async(userId)=>{
     .select()
     .orderBy('collectionId')
 }
+
+     /**
+ * Get a collection by id.
+ *
+ * @param {number} collection.id - Id of the collection to get.
+ */
  const findById=async(id)=>{
     return await getKnex()(tables.collection)
     .select()
@@ -17,11 +28,8 @@ const findAll=async(userId)=>{
  *
  * @param {object} collection - The collection to create.
  * @param {string} collection.name - Name of the collection
- *  * @param {string} collection.collectionType - type of the collection
-
- * * @param {number} user.id - Id of the user creating a collection.
-
- * 
+ * @param {string} collection.collectionType - type of the collection
+ * @param {string} user.id - Id of the user creating a collection.
  * @returns {Promise<number>} Created collection's id
  */
 const create=async({collectionName,collectionType,userId})=>{
@@ -34,35 +42,62 @@ const create=async({collectionName,collectionType,userId})=>{
           });
         return  collectionId;
       } catch (e) {
-        console.error(e);
-        throw new Error('Failed to create collection');
+        getLogger().error('Error creating collection', { error });
+        throw error;
           };
        
       }
-    const deleteById=async(id)=>{
-        return await getKnex()(tables.collection)
-        .where(`${tables.collection}.collectionId`,id)
-        .del();
-    }
-    /**
- * Upadate a book.
+
+      /**
+ * Delete a collection by id.
  *
- * @param {object} collection - The transaction to create.
- * @param {string} collection.name - Amount deposited/withdrawn.
- * @param {string} collection.type - Date of the transaction.
- * * @param {number} collection.id - Id of the user.
+ * @param {number} collection.id - Id of the collection to delete.
+ */
+      const deleteById = async (id) => {
+        try {
+          const result =await getKnex()(tables.collection)
+            .where(`${tables.collection}.collectionId`, id)
+            .del();
+            if (result === 0) {
+              throw new Error(`Book with ID ${id} not found`);
+            }
+            return result;
+        } catch (error) {
+          getLogger().error('Error deleting collection', { error });
+        throw error;
+        }
+      };
+      
+    /**
+ * Upadate a collection.
+ *
+ * @param {object} collection - The collection to update.
+ * @param {string} collection.name - Name collection.
+ * @param {string} collection.type - Type collection.
+ * @param {number} collection.id - Id of the user.
 
  * 
  * @returns {Promise<number>} Created collections's id
  */
-    const updateById=async(collectionId,{collectionName, collectionType,userId})=>{
-    await getKnex()(tables.collection)
-        .where(`${tables.collection}.collectionId`,collectionId)
-        .update({
-            collectionName,collectionType,userId
-        })
-    return collectionId;
-    }
+    const updateById = async (collectionId, { collectionName, collectionType, userId }) => {
+      try {
+          await getKnex()(tables.collection)
+              .where(`${tables.collection}.collectionId`, collectionId)
+              .update({
+                  collectionName,
+                  collectionType,
+                  userId
+              });
+             
+                  return collectionId
+
+                
+      } catch (error) {
+        getLogger().error('Error updating collection', { error });
+        throw error;
+      }
+  };
+  
     
     
     

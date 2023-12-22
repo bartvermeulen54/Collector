@@ -6,7 +6,6 @@ const {requireAuthentication}=require('../core/auth')
 
 const getAllBooks = async (ctx) => {
   console.log(ctx.collectionId)
-  // const { collectionId } = ctx.state.session;
   ctx.body = await bookService.getAll();
 };
   getAllBooks.validationScheme = null;
@@ -89,11 +88,8 @@ router.use(requireAuthentication);
   router.get('/', validate(getAllBooks.validationScheme),getAllBooks);
   router.get('/:id', validate(getBookByCollectionId.validationScheme), 
   getBookByCollectionId);
-  // router.get('/:id')
-  // router.get('/:genre',getBookByGenre);
   router.post('/', validate(createBook.validationScheme),createBook);
   router.put('/:id', validate(updateBook.validationScheme),updateBook);
-  // router.put('/:id',updateBook);
 
   router.delete('/:id', validate(deleteBook.validationScheme),deleteBook);
 

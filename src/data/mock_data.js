@@ -16,4 +16,3 @@ export let BOOK_DATA = [
       
   ];
   
-// module.exports={BOOK_DATA};

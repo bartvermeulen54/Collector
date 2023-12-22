@@ -29,10 +29,8 @@ const handleDBError = (error) => {
     }
   }
   if (code === 'ER_PARSE_ERROR' && sqlMessage.includes('for key')) {
-    // Customize this message according to your requirements
     return ServiceError.notFound('The specified book ID does not exist');
   }
-  // Return error because we don't know what happened
   return ServiceError.validationFailed('An unexpected database error occurred');
 };
 

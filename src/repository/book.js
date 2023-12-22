@@ -1,44 +1,40 @@
 const {getKnex,tables}=require('../data');
-const { getLogger } = require('../core/logging'); // 👈 8
+const { getLogger } = require('../core/logging');
 
 
 
+      /**
+ * Get all books 
+ */
 const findAll=async()=>{
     return await getKnex()(tables.book)
-    // .where(`${tables.book}.collectionId`, collectionId)
     .select()
     .orderBy('title','ASC')
 }
 
+      /**
+ * Get all books by collectionid
+ *
+ * @param {object} book - The book to create.
+ * @param {number} id - collectionid of books to get.
+ */
  const findByCollectionId=async(id)=>{
-  console.log('test2',id);
     return await getKnex()(tables.book)
     .select()
     .where(`${tables.book}.collectionId`, id)
 }
-const findByGenre=async(genre)=>{
-    return await getKnex()(tables.book)
-    .select()
-    .where(`${tables.book}.genre`, genre)
-}
-// const getById=async(id)=>{
-//   return await getKnex()(tables.book)
-//   .select().where(`${tables.book}.bookId`, id)
-// }
-/**
- * Create a new transaction.
- *
- * @param {object} book - The transaction to create.
- * @param {string} book.title - Amount deposited/withdrawn.
- * @param {string} book.genre - Date of the transaction.
- * @param {string} book.author - Id of the place the transaction happened.
- * * @param {number} book.collectionBookId - Id of the place the transaction happened.
 
- * 
- * @returns {Promise<number>} Created book's id
+/**
+ * Create a new book.
+ *
+ * @param {object} book - The book to create.
+ * @param {string} book.title - Title of the book.
+ * @param {string} book.genre - Genre of the book.
+ * @param {string} book.author - Author of the booj.
+ * @param {number} book.collectionId - CollectionId of the book .
+ * @param {string} book.publicationDate - PublicationDate of the book .
  */
 const create=async({author,title,genre,collectionId,publicationDate})=>{
-  console.log('repoBook',publicationDate)
     try {
         const [id] = await getKnex()(tables.book)
           .insert({
@@ -53,9 +49,14 @@ const create=async({author,title,genre,collectionId,publicationDate})=>{
         return  [author,title,genre,collectionId,publicationDate,id];
       } catch (error) {
         getLogger().error('Error updating book',{error,});throw error;  };
-      
-       
       }
+
+      /**
+ * Delete a book by id
+ *
+ * @param {object} book - The book to create.
+ * @param {number} id - id of book to delete.
+ */
       const deleteById = async (id) => {
         try {
           const result = await getKnex()(tables.book)
@@ -76,17 +77,18 @@ const create=async({author,title,genre,collectionId,publicationDate})=>{
       };
        
     }
-    /**
- * Upadate a book.
- *
- * @param {object} book - The transaction to create.
- * @param {string} book.title - Amount deposited/withdrawn.
- * @param {string} book.genre - Date of the transaction.
- * @param {string} book.author - Id of the place the transaction happened.
- * * @param {number} book.collectionId - Id of the place the transaction happened.
 
+/**
+ * Update a book by id.
+ *
+ * @param {object} book - The book to update.
+ * @param {number} book.id - The id of the book to update.
+ * @param {string} book.title - Title of the book.
+ * @param {string} book.genre - Genre of the book.
+ * @param {string} book.author - Author of the booj.
+ * @param {number} book.collectionId - CollectionId of the book .
+ * @param {string} book.publicationDate - PublicationDate of the book .
  * 
- * @returns {Promise<number>} Created book's id
  */
     const updateById = async (id, { genre, title, author, collectionId, publicationDate }) => {
       try {
@@ -106,14 +108,5 @@ const create=async({author,title,genre,collectionId,publicationDate})=>{
         throw error;
       }
     };
-  const findCount = async () => {
-        const [count] = await getKnex()(tables.book)
-          .count();
-      
-        return count['count(*)'];
-      };
-    
-    
 
-
-module.exports={findAll,findByCollectionId,findByGenre,create,deleteById,updateById,findCount}
+module.exports={findAll,findByCollectionId,create,deleteById,updateById}

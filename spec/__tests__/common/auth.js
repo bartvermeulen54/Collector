@@ -2,11 +2,7 @@
 const testAuthHeader = (requestFactory) => {
 
     it('it should 401 when no authorization token provided', async () => {
-      const response = await requestFactory();
-      console.log('this shit aint working')
-
-      console.log(response.statusCode)
-  
+      const response = await requestFactory();  
       expect(response.statusCode).toBe(401);
       expect(response.body.code).toBe('UNAUTHORIZED');
       expect(response.body.message).toBe('You need to be signed in');

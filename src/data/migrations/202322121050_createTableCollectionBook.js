@@ -6,11 +6,7 @@ module.exports={
             table.increments('collectionId');
             table.string('collectionName').notNullable();
             table.string('collectionType').notNullable();
-            table.string('userId').notNullable();
-            // table
-            //     .foreign('collectionId', 'fk_collection')
-            //     .references(`${tables.collection}.collectionId`)
-            //     .onDelete('CASCADE');
+            table.string('userId').notNullable();    
             table
                 .foreign('userId', 'fk_user')
                 .references(`${tables.user}.id`)

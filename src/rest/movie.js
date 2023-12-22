@@ -1,10 +1,17 @@
 const Router = require('@koa/router');
 const movieService = require('../service/movie');
-const { create } = require('../repository/movie');
 const validate = require('../core/validation');
 const Joi = require('joi'); 
 const {requireAuthentication}=require('../core/auth')
 
+/**
+ * Get all movies.
+ *
+ * @param {object} user - User to save.
+ * @param {string} [user.name] - Name of the user.
+ * @param {string} [user.password] - Password of the user.
+ * @param {string} [user.email] - Email of the user.
+ */
 const getAllMovies = async (ctx) => {
   console.log(ctx.collectionId)
   ctx.body = await movieService.getAll();
@@ -48,7 +55,6 @@ getMovieByCollectionId.validationScheme = {
 };
 
 const updateMovie = async (ctx) => {
-  console.log('ttezarest')
 
   ctx.body = await movieService.updateById(ctx.params.id, {
     ...ctx.request.body,
@@ -67,11 +73,6 @@ updateMovie.validationScheme={
 
   },
 }
-// const getById=async(ctx)=>{
-//   ctx.body = await bookService.getById(ctx.params.id, {
-//     ...ctx.request.body,
-
-// });}
 const deleteMovie = async (ctx) => {
   await movieService.deleteById(ctx.params.id);
   ctx.status = 204;

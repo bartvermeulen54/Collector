@@ -8,13 +8,6 @@ const findAll = () => {
   return getKnex()(tables.user).select().orderBy('name', 'ASC');
 };
 
-/**
- * Calculate the total number of user.
- */
-const findCount = async () => {
-  const [count] = await getKnex()(tables.user).count();
-  return count['count(*)'];
-};
 
 /**
  * Find a user with the given id.
@@ -23,15 +16,6 @@ const findCount = async () => {
  */
 const findById = (id) => {
   return getKnex()(tables.user).where('id', id).first();
-};
-
-/**
- * Find a user with the given email.
- *
- * @param {string} email - The email to search for.
- */
-const findByEmail = (email) => {
-  return getKnex()(tables.user).where('email', email).first();
 };
 
 const generateRandomString = (length) => {
@@ -46,6 +30,15 @@ const generateRandomString = (length) => {
   return result;
 };
 
+/**
+ * Creat a new user.
+ *
+ * @param {object} user - User to save.
+ * @param {string} user.name - Name of the user.
+ * @param {string} user.passwordHash - PasswordHash of the user.
+ * @param {string} user.roles - Roles of the user.
+ * @param {string} user.email - Name of the user.
+ */
 const create = async ({ name, email, passwordHash, roles }) => {
   try {
     const id = generateRandomString(10); 
@@ -60,11 +53,19 @@ const create = async ({ name, email, passwordHash, roles }) => {
 
     return id;
   } catch (error) {
-    getLogger().error('Error in create', {
+    getLogger().error('Error in creating user', {
       error,
     });
     throw error;
   }
+};
+/**
+ * Find a user with the given email.
+ *
+ * @param {string} email - The email to search for.
+ */
+const findByEmail = (email) => {
+  return getKnex()(tables.user).where('email', email).first();
 };
 
 /**
@@ -111,10 +112,9 @@ const deleteById = async (id) => {
 
 module.exports = {
   findAll,
-  findCount,
   findById,
-  findByEmail,
   create,
   updateById,
   deleteById,
+  findByEmail
 };

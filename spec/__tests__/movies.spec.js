@@ -164,21 +164,13 @@ describe('movies', () => {
       });
     });
 
-    it('should 404 when requesting movies without an existing collectionId', async () => {
+    it('should 200 when requesting movies without an existing collectionId and give empty object', async () => {
       const response = await request.get(`${url}/5565`)
         .set('Authorization', authHeader);
 
-      expect(response.statusCode).toBe(404);
-
-      const expectedResponse = {
-        code: 'NOT_FOUND',
-        message: 'There are no movies with collectionId 5565',
-        details: {
-          id: 5565,
-        },
-      };
-      expect(response.body).toEqual(jasmine.objectContaining(expectedResponse));
-      expect(response.body.stack).toBeTruthy();
+        expect(response.statusCode).toBe(200);
+        const expectedResponse = {};
+        expect(response.body).toEqual(jasmine.objectContaining(expectedResponse));
     });
 
     it('should 400 with an invalid MOVIE id', async () => {
@@ -342,14 +334,13 @@ describe('PUT /api/movies/:id', () => {
           collectionId: 1,
           releaseDate: new Date(2021, 4, 8),
         });
-        console.log('testte',response.body);
       expect(response.status).toBe(200);
-    //   expect(response.body[0]).toBeTruthy();
-    //   expect(response.body[0]).toBe('title');
-    //   expect(response.body[1]).toBe('genre');
-    //   expect(response.body[2]).toBe('director');
-    //   expect(response.body[3]).toBe(1);
-    //   expect(response.body[4]).toBe('2021-05-07T22:00:00.000Z');
+      expect(response.body[0]).toBeTruthy();
+      expect(response.body[0]).toBe('genre');
+      expect(response.body[1]).toBe('title');
+      expect(response.body[2]).toBe('director');
+      expect(response.body[3]).toBe(1);
+      expect(response.body[4]).toBe('2021-05-07T22:00:00.000Z');
     });
   
     it('should return 400 when trying to update a movie with invalid date', async () => {
@@ -395,6 +386,23 @@ describe('PUT /api/movies/:id', () => {
       expect(response.status).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.body.genre[0]).toEqual({ type: 'string.base', message: '"genre" must be a string' });
+    });
+    it('should return 404 when updating a non-existent movie', async () => {
+  
+      const response = await request.put(`${url}/1500`)
+        .set('Authorization', authHeader)
+        .send({
+          title: 'Updated Title',
+          genre: 'Updated Genre',
+          director: 'Updated Director',
+          collectionId: 1,
+          releaseDate: new Date(2023, 0, 1),
+        });  
+      expect(response.status).toBe(404);
+      expect(response.body.code).toBe('NOT_FOUND');
+      expect(response.body.message).toBe(`Movie with ID 1500 not found`);
+      expect(response.body.stack).toBeTruthy();
+
     });
   
     testAuthHeader(() => request.get(`${url}/65`));

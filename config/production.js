@@ -13,7 +13,6 @@ module.exports = {
     name: '212929bv',
     username: '212929bv',
     password:'',
-    //test
     
     
   }, auth: {
